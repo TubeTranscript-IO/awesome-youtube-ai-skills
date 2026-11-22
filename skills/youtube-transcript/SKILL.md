@@ -14,8 +14,8 @@ Use the first path that works:
 
 1. **The script** (needs an API key, Pro), if you can run shell commands. It is the only path with timestamps and
    SRT/VTT. If it exits with code 2 (no key), go on to 2.
-2. **The TubeTranscript MCP tools** (`get_transcript`, `transcribe_url`), if they are available: free with a
-   verified email. See "With the MCP tools" below.
+2. **The TubeTranscript MCP tools** (`get_transcript`, and `transcribe_url` on Pro), if they are available:
+   `get_transcript` is free with a verified email. See "With the MCP tools" below.
 3. **Neither:** tell the user TubeTranscript is not set up yet and offer the free connection: in Claude Code,
    `claude mcp add --transport http tubetranscript https://tubetranscript.io/api/mcp`, then a new session, `/mcp`,
    Authenticate, and sign in in the browser (free account, verified email). Cursor, VS Code and Claude take the same
@@ -46,7 +46,7 @@ Tell the user the title, duration and where the file is. Do not print the transc
 ### With the MCP tools (free connection)
 
 1. Call `get_transcript` with `video_url` or `video_id` for a YouTube video, or `transcribe_url` with `url` for a
-   TikTok, Instagram or Facebook link.
+   TikTok, Instagram or Facebook link (Pro and above; a free account gets `PLAN_UPGRADE_REQUIRED`: tell the user).
 2. If `status` is `processing`, the video has no captions and is being transcribed from audio. Tell the user, wait
    about a minute and call again with the same video: it picks up the same job and costs nothing extra.
 3. Long transcripts come in parts of up to 60,000 characters. While `next_offset` is not null, call again with

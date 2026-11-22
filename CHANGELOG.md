@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.1 (2026-11-22)
+
+- Plans changed on TubeTranscript (2026-11-22): a free account's MCP connection gets `get_transcript` only.
+  `transcribe_url` (TikTok, Instagram and Facebook links) and every AI tool need Pro or higher. `youtube-transcript`
+  and `tubetranscript-setup` say so, and tell the user what a `PLAN_UPGRADE_REQUIRED` answer from `transcribe_url`
+  means instead of retrying. Scripts and API calls are unchanged.
+
+## 0.2.0 (2026-11-21)
 
 - Free path: `tubetranscript-setup` starts with connecting the TubeTranscript MCP server with a sign-in (OAuth) in
   Claude Code, Cursor, VS Code and Claude; free accounts with a verified email get 15 transcripts per 24 hours, 3 of

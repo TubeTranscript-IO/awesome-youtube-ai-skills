@@ -77,9 +77,9 @@ and `io.tubetranscript/ai-tools`. Use them when your agent cannot run scripts, o
 | `io.tubetranscript/ai-tools` | `https://tubetranscript.io/api/mcp/tools` | `extract_hooks`, `create_mindmap`, `generate_brand_voice_blog` and creator tools, by `job_id` |
 
 **Free: connect with a sign-in (OAuth).** No key to copy: the first time, your agent opens TubeTranscript in the
-browser, where you sign in (or create a free account, verify your email) and click Allow. You get `get_transcript` and
-`transcribe_url` with 15 transcripts per 24 hours, 3 of them transcribed from audio. `/api/mcp` serves every tool;
-the AI tools need Pro.
+browser, where you sign in (or create a free account, verify your email) and click Allow. You get `get_transcript`
+with 15 transcripts per 24 hours, 3 of them transcribed from audio. `/api/mcp` serves every tool; `transcribe_url`
+(TikTok, Instagram, Facebook) and the AI tools need Pro.
 
 Claude Code (then run `/mcp` in a new session and choose Authenticate):
 

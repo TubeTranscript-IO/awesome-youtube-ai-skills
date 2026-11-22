@@ -12,7 +12,7 @@ API key gives.
 |---|---|---|
 | Cost | Free account, verified email | Pro plan |
 | Allowance | 15 transcripts per 24 hours, 3 of them transcribed from audio | 100 requests per 24 hours per team |
-| Gives | Plain-text transcripts (`get_transcript`, `transcribe_url`) | Timed segments: timestamps, SRT/VTT, chapters, clip lists; works in any shell and in CI |
+| Gives | Plain-text transcripts (`get_transcript`; `transcribe_url` on Pro) | Timed segments: timestamps, SRT/VTT, chapters, clip lists; works in any shell and in CI |
 | Sign-in | In the browser (OAuth); no key to copy | Key from the dashboard, kept out of the chat |
 
 ## A. Free: connect the MCP server (recommended to start)
