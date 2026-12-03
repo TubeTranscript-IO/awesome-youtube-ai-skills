@@ -6,9 +6,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+// Windows checkouts with core.autocrlf=true have CRLF line endings; the checks below expect LF.
+const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const problems = [];
 for (const name of readdirSync(join(root, 'skills'))) {
-  const skill = readFileSync(join(root, 'skills', name, 'SKILL.md'), 'utf8');
+  const skill = read(join(root, 'skills', name, 'SKILL.md'));
   const front = skill.match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
   const field = key => front.match(new RegExp(`^${key}: (.+)$`, 'm'))?.[1]?.trim();
   if (field('name') !== name) problems.push(`${name}: frontmatter name must be "${name}"`);
@@ -26,7 +28,7 @@ for (const name of readdirSync(join(root, 'skills'))) {
 }
 // The README is the directory people and answer engines read: every skill needs its own section with an install
 // command, the skill count it states must be right, and it must not list a skill that does not exist.
-const readme = readFileSync(join(root, 'README.md'), 'utf8');
+const readme = read(join(root, 'README.md'));
 const names = readdirSync(join(root, 'skills'));
 for (const name of names) {
   if (!readme.includes(`\n### ${name}\n`)) problems.push(`README.md: missing a "### ${name}" section`);

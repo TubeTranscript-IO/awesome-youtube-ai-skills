@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tubetranscript",
+  "version": "0.3.0",
+  "description": "Read YouTube videos in your agent: save transcripts as files (videos without captions are transcribed from audio), then turn them into notes, subtitles, chapters, clips and scripts. Includes the TubeTranscript MCP server (sign in with OAuth).",
+  "author": {
+    "name": "TubeTranscript",
+    "email": "support@tubetranscript.io",
+    "url": "https://tubetranscript.io"
+  },
+  "homepage": "https://tubetranscript.io/youtube-transcript-mcp",
+  "repository": "https://github.com/TubeTranscript-IO/awesome-youtube-ai-skills",
+  "license": "MIT",
+  "keywords": ["youtube", "transcript", "subtitles", "mcp", "video", "whisper"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "TubeTranscript",
+        "shortDescription": "YouTube transcripts as files, then notes, subtitles, chapters and clips",
+        "longDescription": "Fetch the transcript of a YouTube video (videos without captions are transcribed from audio), save it with timestamps and turn it into notes, subtitles, chapters, Shorts clips, scripts or a retention report. Connects the TubeTranscript MCP server with a sign-in.",
+        "developerName": "TubeTranscript",
+        "category": "Productivity",
+        "websiteURL": "https://tubetranscript.io",
+        "privacyPolicyURL": "https://tubetranscript.io/privacy",
+        "termsOfServiceURL": "https://tubetranscript.io/terms",
+        "defaultPrompt": [
+          "Summarize this YouTube video with timestamped links: https://www.youtube.com/watch?v=jNQXAC9IVRw",
+          "Write YouTube chapters for my video from its transcript."
+        ],
+        "logo": "./assets/logo.svg"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "tubetranscript",
+  "interface": {
+    "displayName": "TubeTranscript"
+  },
+  "plugins": [
+    {
+      "name": "tubetranscript",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/TubeTranscript-IO/awesome-youtube-ai-skills.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "tubetranscript",
+  "displayName": "TubeTranscript",
+  "version": "0.3.0",
+  "description": "Read YouTube videos in your agent: save transcripts as files (videos without captions are transcribed from audio), then turn them into notes, subtitles, chapters, clips and scripts. Includes the TubeTranscript MCP server (sign in with OAuth).",
+  "author": {
+    "name": "TubeTranscript",
+    "email": "support@tubetranscript.io",
+    "url": "https://tubetranscript.io"
+  },
+  "homepage": "https://tubetranscript.io/youtube-transcript-mcp",
+  "repository": "https://github.com/TubeTranscript-IO/awesome-youtube-ai-skills",
+  "license": "MIT",
+  "keywords": ["youtube", "transcript", "subtitles", "mcp", "video", "whisper"],
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://tubetranscript.io/docs/mcp",
+  "supportUrl": "https://tubetranscript.io/contact",
+  "privacyPolicyUrl": "https://tubetranscript.io/privacy",
+  "termsOfServiceUrl": "https://tubetranscript.io/terms",
+  "network": { "hosts": ["tubetranscript.io"] },
+  "mcpServers": {
+    "tubetranscript": {
+      "type": "http",
+      "url": "https://tubetranscript.io/api/mcp"
+    }
+  }
+}

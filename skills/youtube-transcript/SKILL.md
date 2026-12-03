@@ -10,12 +10,15 @@ the conversation.** Save it, then read only the parts you need. A one-hour video
 
 ## 1. Fetch and save
 
-Use the first path that works:
+Pick the path by what the task needs:
 
-1. **The script** (needs an API key, Pro), if you can run shell commands. It is the only path with timestamps and
-   SRT/VTT. If it exits with code 2 (no key), go on to 2.
-2. **The TubeTranscript MCP tools** (`get_transcript`, and `transcribe_url` on Pro), if they are available:
-   `get_transcript` is free with a verified email. See "With the MCP tools" below.
+1. **The TubeTranscript MCP tools** (`get_transcript`, and `transcribe_url` on Pro), when they are available (for
+   example when TubeTranscript was installed as a plugin, or connected with a sign-in) and the task does not need
+   times. `get_transcript` is free with a verified email and needs no API key. See "With the MCP tools" below.
+2. **The script** (needs an API key, Pro), if you can run shell commands, when the task needs times (timestamps,
+   timed quotes or `?t=` links, SRT/VTT, chapters, clips, cut lists, retention) or the MCP tools are not available.
+   It is the only path with timestamps and SRT/VTT. If it exits with code 2 (no key), use the MCP tools if they are
+   available and tell the user the text has no times; never ask the user to paste a key into the chat.
 3. **Neither:** tell the user TubeTranscript is not set up yet and offer the free connection: in Claude Code,
    `claude mcp add --transport http tubetranscript https://tubetranscript.io/api/mcp`, then a new session, `/mcp`,
    Authenticate, and sign in in the browser (free account, verified email). Cursor, VS Code and Claude take the same

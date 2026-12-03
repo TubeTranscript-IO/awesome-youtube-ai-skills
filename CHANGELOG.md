@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0 (2026-12-02)
+
+- One plugin, `tubetranscript`, for Claude Code (`.claude-plugin/plugin.json` and a marketplace at the repository
+  root), Codex and ChatGPT (portable `plugin.json` and `.agents/plugins/marketplace.json`) and Antigravity
+  (`.antigravity-plugin/plugin.json`). It bundles the 15 skills and one MCP server, `https://tubetranscript.io/api/mcp`,
+  signed in with OAuth: declared inline in the Claude manifest (`type: http`), in `mcp.json` (Codex) and in
+  `mcp_config.json` (Antigravity), with no API key, header or environment variable. Each declaration holds only the
+  transport and URL; the clients find the OAuth server through discovery and register themselves (DCR). `mcp.json`
+  has no `extensions` block: Codex 0.173 drops a server that has one, and the Agent Plugins 1.0.0 schema rejects it.
+  `npx skills add` installs as before.
+- README describes one MCP endpoint and the free tools (`get_transcript`, `get_video_comments`,
+  `get_channel_videos`), links the pricing page instead of listing prices, uses a placeholder instead of
+  `$TUBETRANSCRIPT_API_KEY` in the header example, and says where the optional API key is read.
+- `youtube-transcript` uses the MCP tools first when they are connected and the task needs no times, and the script
+  (API key, Pro) when it needs timestamps, SRT/VTT or timed links. `tubetranscript-setup` tells plugin users the
+  server is already declared and only needs a sign-in. Scripts and API calls are unchanged.
+- README: install as a plugin, and every network destination.
+- Tests: `tests/plugin-manifests.test.mjs` checks the manifests (names, versions, the single MCP URL, no credentials).
+  `check-skills.mjs` reads CRLF checkouts, and the credentials file mode check is skipped on Windows.
+
 ## 0.2.1 (2026-11-22)
 
 - Plans changed on TubeTranscript (2026-11-22): a free account's MCP connection gets `get_transcript` only.

@@ -12,13 +12,17 @@ API key gives.
 |---|---|---|
 | Cost | Free account, verified email | Pro plan |
 | Allowance | 15 transcripts per 24 hours, 3 of them transcribed from audio | 100 requests per 24 hours per team |
-| Gives | Plain-text transcripts (`get_transcript`; `transcribe_url` on Pro) | Timed segments: timestamps, SRT/VTT, chapters, clip lists; works in any shell and in CI |
+| Gives | Plain-text transcripts (`get_transcript`), YouTube comments and channel videos (`get_video_comments`, `get_channel_videos`); `transcribe_url` and the AI tools on Pro and above | Timed segments: timestamps, SRT/VTT, chapters, clip lists; works in any shell and in CI |
 | Sign-in | In the browser (OAuth); no key to copy | Key from the dashboard, kept out of the chat |
 
 ## A. Free: connect the MCP server (recommended to start)
 
 Server URL: `https://tubetranscript.io/api/mcp` (Streamable HTTP). The user signs in to TubeTranscript in the browser
-once; no key is copied anywhere. Give the user the steps for their agent:
+once; no key is copied anywhere.
+
+If TubeTranscript was installed as a plugin (Claude Code, Codex or Antigravity), the plugin already declares this
+server: do not add it again. The user only signs in when the agent asks; in Claude Code, run `/mcp`, choose the
+TubeTranscript server and Authenticate. Otherwise, give the user the steps for their agent:
 
 - **Claude Code** (run it in their terminal, then start a new session and run `/mcp`, choose `tubetranscript` and
   Authenticate):

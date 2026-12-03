@@ -1,0 +1,3 @@
+# Keep every text file LF in this package and in the public repo it is synced to
+# (TubeTranscript-IO/awesome-youtube-ai-skills), whatever core.autocrlf the releaser uses.
+* text=auto eol=lf

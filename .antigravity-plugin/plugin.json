@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "tubetranscript",
+  "displayName": "TubeTranscript",
+  "version": "0.3.0",
+  "description": "Save YouTube transcripts as files, then turn them into notes, subtitles, chapters, clips and scripts. Includes the TubeTranscript MCP server.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Summarize this YouTube video with timestamped links: https://www.youtube.com/watch?v=jNQXAC9IVRw",
+    "Write YouTube chapters for my video from its transcript",
+    "Find 3 Shorts clips in this podcast episode and give me cut times"
+  ],
+  "author": {
+    "name": "TubeTranscript",
+    "url": "https://tubetranscript.io"
+  },
+  "homepage": "https://tubetranscript.io/youtube-transcript-mcp",
+  "repository": "https://github.com/TubeTranscript-IO/awesome-youtube-ai-skills",
+  "license": "MIT",
+  "keywords": ["youtube", "transcript", "subtitles", "mcp", "video"]
+}

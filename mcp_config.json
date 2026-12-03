@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "tubetranscript": {
+      "serverUrl": "https://tubetranscript.io/api/mcp"
+    }
+  }
+}

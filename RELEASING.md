@@ -22,21 +22,45 @@ spends one request, or none when the video is already cached for that team.
 
 ## Each release
 
-1. In the main repository: bump `version` in `package.json` and `const VERSION` in every `skills/*/scripts/*.mjs`
-   (`npm test` fails if they disagree), add a CHANGELOG entry, and run `npm test` in `sdk/agent-skills`.
+1. In the main repository: bump `version` in `package.json`, `const VERSION` in every `skills/*/scripts/*.mjs` and
+   `version` in the three plugin manifests (`.claude-plugin/plugin.json`, `plugin.json`,
+   `.antigravity-plugin/plugin.json`; `npm test` fails if they disagree), add a CHANGELOG entry, and run `npm test`
+   in `sdk/agent-skills`. Claude Code users with the plugin only get a release when that version changes.
+   If the `claude` CLI is installed, also run `claude plugin validate --strict --profile directory .` there.
 2. Merge and deploy the main repository first when the skills rely on a new API behaviour (the scripts call
    production). Publishing before the deploy ships skills that fail for every user.
 3. Optional live check with your own key: `node skills/youtube-transcript/scripts/transcript.mjs jNQXAC9IVRw --out /tmp/t`.
-4. Sync and push (`--delete` removes files deleted in the main repository; `.git` is kept):
+4. Sync and push (`--delete` removes files deleted in the main repository; `.git` is kept; local eval results, which
+   `.gitignore` keeps out of git, are not copied):
 
    ```bash
-   rsync -a --delete --exclude .git --exclude node_modules --exclude .DS_Store sdk/agent-skills/ ../awesome-youtube-ai-skills/
-   cd ../awesome-youtube-ai-skills && npm test && git add -A && git commit -m "<version>: <summary>" && git push
+   rsync -a --delete --exclude .git --exclude node_modules --exclude .DS_Store --exclude 'skills/*/evals/results/' sdk/agent-skills/ ../awesome-youtube-ai-skills/
+   cd ../awesome-youtube-ai-skills && npm test && git add -A && git diff --cached --stat
    ```
+
+   Read the `--stat` output: it must list only the files this release changes (no whole-tree line-ending or
+   file-mode churn). Then commit and push:
+
+   ```bash
+   git commit -m "<version>: <summary>" && git push
+   ```
+
+   Git Bash on Windows has no `rsync`: run only the `rsync` line in WSL or a Linux container with both checkouts
+   mounted, and run `npm test` and every `git` command with Git for Windows (WSL git on `/mnt/...` can flag file modes).
 
 5. Tag `v<version>` and push the tag. CI runs the tests on Node 18-24 and, on tags, one live call against production.
 
+`.gitattributes` (`* text=auto eol=lf`) is synced too, so the public repository stays LF even when the commit
+is made from a checkout with `core.autocrlf=true` or from WSL/a container. Before submitting the plugin to the Claude
+directory, run **Validate** on the portal: its checklist stops on root `.gitattributes` attributes that rewrite file
+contents; if it reports "Couldn't validate", add `--exclude .gitattributes` to the rsync and remove the file from the
+public repository.
+
 `.gitignore` of the public repository lives in `sdk/agent-skills/.gitignore` and is synced like any other file.
+So do the plugin files (`.claude-plugin/`, `.agents/plugins/`, `.antigravity-plugin/`, `plugin.json`, `mcp.json`,
+`mcp_config.json`, `assets/logo.svg`): the public repository root is the plugin root, so a push to its `main` is
+also a plugin release for users of the Claude, Codex and Antigravity marketplaces that point at it.
+`assets/logo.svg` is a copy of `app/icon.svg` in the main repository; update both together.
 
 ## Compatibility rules
 
