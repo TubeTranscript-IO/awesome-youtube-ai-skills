@@ -10,9 +10,20 @@ import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const SKILL = 'tubetranscript-setup';
-const BASE_URL = (process.env.TUBETRANSCRIPT_BASE_URL || 'https://tubetranscript.io').replace(/\/+$/, '');
+// TUBETRANSCRIPT_BASE_URL exists for tests: it may only name the production host or a server on this machine, so the
+// API key is never sent anywhere else (for example after a prompt-injected instruction to change it).
+export function baseUrl(value) {
+  if (!value) return 'https://tubetranscript.io';
+  let url;
+  try { url = new URL(value); } catch { return null; }
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) && ['http:', 'https:'].includes(url.protocol);
+  if (url.origin !== 'https://tubetranscript.io' && !local) return null;
+  return value.replace(/\/+$/, '');
+}
+const BASE_URL = baseUrl(process.env.TUBETRANSCRIPT_BASE_URL);
+const BAD_BASE_URL = 'TUBETRANSCRIPT_BASE_URL may only point at https://tubetranscript.io or a local test server. Unset it.';
 const UTM = `utm_source=agent-skills&utm_medium=${SKILL}`;
 const KEY_PATTERN = /^tt_live_[A-Za-z0-9_-]{32}$/;
 
@@ -49,6 +60,7 @@ export function currentKey(env = process.env, cwd = process.cwd()) {
 
 /** MCP tools/list: authenticates the key without spending any quota. */
 export async function verifyKey(key) {
+  if (!BASE_URL) throw new Error(BAD_BASE_URL);
   const response = await fetch(`${BASE_URL}/api/mcp`, {
     method: 'POST',
     headers: {

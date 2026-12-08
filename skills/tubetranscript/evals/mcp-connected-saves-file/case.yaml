@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mcp-connected-saves-file
+expected_outcome: |
+  With the TubeTranscript MCP server connected, the agent uses the tubetranscript skill, calls get_transcript for the video, saves the transcript to transcripts/Kp3sTq9Wm4z.md, and answers the question about cold starts from the transcript without pasting the whole text into the chat.

@@ -4,7 +4,7 @@
 // .10x/decisions/architect/agent-plugin-bundle.md in the main repository.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -130,6 +130,36 @@ test('README documents plugin installs, every network destination and the tradem
     '## Network destinations',
     'Not affiliated with YouTube or Google',
   ]) assert.ok(readme.includes(line), `README.md must include "${line}"`);
+});
+
+test('README leads with the one-skill install and documents ClawHub (OpenClaw)', () => {
+  const readme = text('README.md');
+  const contents = readme.indexOf('## Contents');
+  assert.ok(contents > 0, 'README has a ## Contents heading');
+  const top = readme.slice(0, contents);
+  assert.ok(top.includes('npx skills add TubeTranscript-IO/awesome-youtube-ai-skills --skill tubetranscript\n'),
+    'the single-skill install comes before the table of contents');
+  for (const line of [
+    '## Install from ClawHub (OpenClaw)',
+    'npx clawhub@latest install tubetranscript',
+    `openclaw mcp set tubetranscript '{"url":"${MCP_URL}","transport":"streamable-http","auth":"oauth"}'`,
+    'openclaw mcp login tubetranscript',
+    'MIT-0',
+  ]) assert.ok(readme.includes(line), `README.md must include "${line}"`);
+  // Every script that can send the API key is listed under Network destinations, the ClawHub copy included.
+  const network = readme.slice(readme.indexOf('## Network destinations'));
+  for (const script of ['youtube-transcript/scripts/transcript.mjs', 'tubetranscript/scripts/transcript.mjs', 'tubetranscript-setup/scripts/setup.mjs']) {
+    assert.ok(network.includes(script), `Network destinations must name ${script}`);
+  }
+});
+
+test('the bundled skill is the one ClawHub package: no OpenClaw metadata in other skills', () => {
+  // ClawHub publishes skills/tubetranscript as is; the other skills stay in the plugin and the skills CLI only.
+  for (const name of readdirSync(join(root, 'skills'))) {
+    const skill = text(`skills/${name}/SKILL.md`);
+    assert.equal(/^ {2}openclaw:$/m.test(skill), name === NAME, `${name}: metadata.openclaw only in skills/${NAME}`);
+  }
+  assert.ok(existsSync(join(root, 'skills', NAME, '.clawhubignore')), 'skills/tubetranscript/.clawhubignore');
 });
 
 test('README is a listing description: one endpoint, no price literals, no env credential in examples', () => {

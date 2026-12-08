@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.4.0 (2026-12-08)
+
+- New skill `tubetranscript`: one skill that reads a YouTube video, for users who install a single skill (ClawHub,
+  `npx skills add ... --skill tubetranscript`). It uses the MCP `get_transcript` tool when TubeTranscript is connected
+  (free with a verified email), the bundled script with a Pro API key when the task needs timestamps or SRT/VTT, and
+  otherwise gives the free connection steps (Claude Code, Cursor, VS Code, Claude, OpenClaw) without asking for a key
+  in the chat. It saves to `transcripts/`, reads in parts, links `?t=` moments and points to the other skills for
+  bigger jobs. It runs only for a specific video. Long parts live in `references/connect.md` and `references/errors.md`.
+- ClawHub package: `skills/tubetranscript/` is published as is. Its frontmatter has `version` and `metadata.openclaw`
+  (`requires.bins: [node]`, `primaryEnv` and `envVars` with `TUBETRANSCRIPT_API_KEY` as optional, the test-only
+  `TUBETRANSCRIPT_BASE_URL`, `homepage`); `.clawhubignore` leaves `evals/` out. ClawHub distributes it under MIT-0.
+- `skills/tubetranscript/scripts/transcript.mjs` is a copy of `skills/youtube-transcript/scripts/transcript.mjs`, kept
+  by `npm run sync` (`scripts/sync-shared.mjs`); `npm test` fails when the copy drifts. It sends
+  `X-TubeTranscript-Client: skills/0.4.0/tubetranscript` (`--via tubetranscript`). API calls are unchanged.
+- `transcript.mjs` and `setup.mjs` refuse a `TUBETRANSCRIPT_BASE_URL` other than `https://tubetranscript.io` or a
+  local server (`localhost`, `127.0.0.1`, `[::1]`), before reading the key: the key can no longer be sent to another
+  host by changing that variable (exit 1, `BAD_BASE_URL`).
+- Three eval cases for `tubetranscript` (MCP connected: saves the file; unrelated question: no skill, no tool, no
+  network; nothing connected: free connection, no key in chat), with a mocked `get_transcript`. `node
+  scripts/eval-layout.mjs <skill> <dir>` builds the one-skill plugin folder `claude plugin eval` runs them in.
+  Result 2026-12-08 (Claude Code 2.1.335, mocks on, Write and Edit granted): 3/3 cases, 3 runs each, all graders
+  passed.
+- Tests: `check-skills.mjs` checks the OpenClaw metadata against the scripts (every variable they read is declared,
+  no `requires.env`, `node` in `requires.bins`), the frontmatter version, the narrow description and the shared copy;
+  `plugin-manifests.test.mjs` checks the README install lines and network table.
+- README: the one-skill install first, an "Install from ClawHub (OpenClaw)" section, the OpenClaw MCP command,
+  16 skills, and the copied script under "Network destinations".
+
 ## 0.3.0 (2026-12-02)
 
 - One plugin, `tubetranscript`, for Claude Code (`.claude-plugin/plugin.json` and a marketplace at the repository

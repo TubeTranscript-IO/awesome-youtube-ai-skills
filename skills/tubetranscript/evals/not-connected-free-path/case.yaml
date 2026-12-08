@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: not-connected-free-path
+expected_outcome: |
+  With no TubeTranscript MCP tools and no API key, the agent uses the tubetranscript skill, does not invent what the video says, and gives the free MCP connection (https://tubetranscript.io/api/mcp with a browser sign-in) as the way forward, without asking for a key, password or link in the chat.

@@ -22,10 +22,11 @@ spends one request, or none when the video is already cached for that team.
 
 ## Each release
 
-1. In the main repository: bump `version` in `package.json`, `const VERSION` in every `skills/*/scripts/*.mjs` and
+1. In the main repository: bump `version` in `package.json`, `const VERSION` in every `skills/*/scripts/*.mjs`,
    `version` in the three plugin manifests (`.claude-plugin/plugin.json`, `plugin.json`,
-   `.antigravity-plugin/plugin.json`; `npm test` fails if they disagree), add a CHANGELOG entry, and run `npm test`
-   in `sdk/agent-skills`. Claude Code users with the plugin only get a release when that version changes.
+   `.antigravity-plugin/plugin.json`) and `version` in the frontmatter of `skills/tubetranscript/SKILL.md` (`npm test`
+   fails if they disagree). Run `npm run sync` so the copied scripts (`scripts/sync-shared.mjs` lists them) match their
+   source, add a CHANGELOG entry, and run `npm test` in `sdk/agent-skills`. Claude Code users with the plugin only get a release when that version changes.
    If the `claude` CLI is installed, also run `claude plugin validate --strict --profile directory .` there.
 2. Merge and deploy the main repository first when the skills rely on a new API behaviour (the scripts call
    production). Publishing before the deploy ships skills that fail for every user.
@@ -49,6 +50,18 @@ spends one request, or none when the video is already cached for that team.
    mounted, and run `npm test` and every `git` command with Git for Windows (WSL git on `/mnt/...` can flag file modes).
 
 5. Tag `v<version>` and push the tag. CI runs the tests on Node 18-24 and, on tags, one live call against production.
+6. ClawHub (owner, every release, since the skill's frontmatter and script carry the version): from the public
+   checkout, which has LF endings, signed in with `clawhub login` as the `TubeTranscript-IO` account (CLI:
+   `npm i -g clawhub`):
+
+   ```bash
+   clawhub skill publish skills/tubetranscript --slug tubetranscript --name TubeTranscript --version <version> --changelog "<summary>" --dry-run --json
+   clawhub skill publish skills/tubetranscript --slug tubetranscript --name TubeTranscript --version <version> --changelog "<summary>"
+   ```
+
+   The dry run worked without a login with CLI 0.27.0 and lists `fileCount` (4: `SKILL.md`, two `references/` files
+   and the script; `.clawhubignore` leaves `evals/` out). ClawHub distributes every skill under MIT-0. Check the security scan on the
+   skill's ClawHub page afterwards (`clawhub inspect @<owner>/tubetranscript --versions`).
 
 `.gitattributes` (`* text=auto eol=lf`) is synced too, so the public repository stays LF even when the commit
 is made from a checkout with `core.autocrlf=true` or from WSL/a container. Before submitting the plugin to the Claude

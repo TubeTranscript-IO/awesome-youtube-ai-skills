@@ -1,0 +1,2 @@
+# Files the ClawHub package leaves out: eval cases are for maintainers, not for the agent that runs the skill.
+evals/

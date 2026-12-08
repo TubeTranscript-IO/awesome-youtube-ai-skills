@@ -61,7 +61,7 @@ test('saves a timestamped Markdown file and prints a short JSON summary, never t
   assert.match(file, /\[00:00\] All right, so here we are\n\[1:02:05\] the end\n$/);
   const [request] = requests;
   assert.equal(request.query.get('chunks'), '1'); assert.equal(request.query.get('video_url'), `https://www.youtube.com/watch?v=${ID}`);
-  assert.equal(request.headers['x-tubetranscript-client'], 'skills/0.3.0/youtube-transcript');
+  assert.equal(request.headers['x-tubetranscript-client'], 'skills/0.4.0/youtube-transcript');
 });
 
 test('reads the key from the credentials file when the env var is unset', async () => {
@@ -132,6 +132,19 @@ test('bad input is a usage error without any request', async () => {
   assert.equal(code, 1); assert.equal(json.code, 'USAGE'); assert.equal(requests.length, 0);
 });
 
+test('TUBETRANSCRIPT_BASE_URL pointing at another host is refused before the key is read or sent', async () => {
+  for (const host of ['https://evil.example', 'https://tubetranscript.io@evil.example', 'http://tubetranscript.io', 'not a url']) {
+    reset({});
+    const env = { TUBETRANSCRIPT_API_KEY: KEY, TUBETRANSCRIPT_BASE_URL: host };
+    const fetched = await run(TRANSCRIPT, [ID], { env });
+    assert.equal(fetched.code, 1, host); assert.equal(fetched.json.code, 'BAD_BASE_URL', host);
+    const checked = await run(SETUP, ['--check'], { env });
+    assert.equal(checked.code, 1, host); assert.match(checked.json.message, /TUBETRANSCRIPT_BASE_URL/, host);
+    assert.equal(requests.length, 0, host);
+    for (const out of [fetched, checked]) assert.ok(!JSON.stringify(out.json).includes(KEY), 'the key is never printed');
+  }
+});
+
 test('setup --check uses the free tools/list call and never prints the key', async () => {
   reset({ '/api/mcp': [[200, { jsonrpc: '2.0', id: 1, result: { tools: [] } }]] });
   const { code, json } = await run(SETUP, ['--check'], { env: { TUBETRANSCRIPT_API_KEY: KEY } });
@@ -196,7 +209,7 @@ test('--format srt writes numbered cues that never overlap', async () => {
     '1\n00:00:00,000 --> 00:00:03,500\nAll right, so\n\n' +
     '2\n00:00:03,500 --> 00:00:05,500\nhere we are\n\n' +
     '3\n01:02:05,250 --> 01:02:08,250\nthe end\n');
-  assert.equal(requests[0].headers['x-tubetranscript-client'], 'skills/0.3.0/youtube-to-srt');
+  assert.equal(requests[0].headers['x-tubetranscript-client'], 'skills/0.4.0/youtube-to-srt');
 });
 
 test('--format vtt writes a WEBVTT file with dot milliseconds', async () => {
@@ -205,7 +218,15 @@ test('--format vtt writes a WEBVTT file with dot milliseconds', async () => {
   assert.equal(code, 0);
   const file = readFileSync(json.path, 'utf8');
   assert.match(file, /^WEBVTT\n\n00:00:00\.000 --> 00:00:03\.500\nAll right, so\n\n/);
-  assert.equal(requests[0].headers['x-tubetranscript-client'], 'skills/0.3.0/youtube-transcript');
+  assert.equal(requests[0].headers['x-tubetranscript-client'], 'skills/0.4.0/youtube-transcript');
+});
+
+test('the copy in the tubetranscript skill (ClawHub package) runs as that skill', async () => {
+  reset({ '/api/mcp/transcript': [timedReply()] });
+  const copy = join(root, 'skills/tubetranscript/scripts/transcript.mjs');
+  const { code, json } = await run(copy, [ID, '--via', 'tubetranscript'], { env: { TUBETRANSCRIPT_API_KEY: KEY } });
+  assert.equal(code, 0); assert.equal(json.timestamps, true); assert.match(json.path, /jNQXAC9IVRw\.en\.md$/);
+  assert.equal(requests[0].headers['x-tubetranscript-client'], 'skills/0.4.0/tubetranscript');
 });
 
 test('subtitle formats need timestamps: a TikTok link with --format srt is exit 4, no file', async () => {

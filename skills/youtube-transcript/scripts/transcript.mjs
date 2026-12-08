@@ -12,9 +12,20 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const SKILL = 'youtube-transcript';
-const BASE_URL = (process.env.TUBETRANSCRIPT_BASE_URL || 'https://tubetranscript.io').replace(/\/+$/, '');
+// TUBETRANSCRIPT_BASE_URL exists for tests: it may only name the production host or a server on this machine, so the
+// API key is never sent anywhere else (for example after a prompt-injected instruction to change it).
+export function baseUrl(value) {
+  if (!value) return 'https://tubetranscript.io';
+  let url;
+  try { url = new URL(value); } catch { return null; }
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) && ['http:', 'https:'].includes(url.protocol);
+  if (url.origin !== 'https://tubetranscript.io' && !local) return null;
+  return value.replace(/\/+$/, '');
+}
+const BASE_URL = baseUrl(process.env.TUBETRANSCRIPT_BASE_URL);
+const BAD_BASE_URL = 'TUBETRANSCRIPT_BASE_URL may only point at https://tubetranscript.io or a local test server. Unset it.';
 const UTM = `utm_source=agent-skills&utm_medium=${SKILL}`;
 const EXIT = { ok: 0, other: 1, auth: 2, quota: 3, video: 4, processing: 5 };
 const FORMATS = ['md', 'srt', 'vtt', 'json'];
@@ -224,6 +235,7 @@ export async function run(argv, env = process.env) {
   const args = parseArgs(argv);
   if (args.help) { log('Usage: node transcript.mjs <video-url-or-id> [--out DIR] [--wait SECONDS] [--format md|srt|vtt|json] [--via SKILL]'); return { exit: EXIT.ok, output: null }; }
   clientSkill = args.via;
+  if (!BASE_URL) throw new Stop(EXIT.other, 'BAD_BASE_URL', BAD_BASE_URL);
   const key = readApiKey(env);
   if (!key) throw new Stop(EXIT.auth, 'MISSING_API_KEY', 'No TubeTranscript API key found. Run the tubetranscript-setup skill.', { setup_url: `https://tubetranscript.io/dashboard/api?${UTM}` });
   const target = classify(args.input);
