@@ -10,7 +10,7 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.5.0';
+const VERSION = '0.5.1';
 const SKILL = 'tubetranscript-setup';
 // TUBETRANSCRIPT_BASE_URL exists for tests: it may only name the production host or a server on this machine, so the
 // API key is never sent anywhere else (for example after a prompt-injected instruction to change it).

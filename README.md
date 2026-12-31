@@ -3,7 +3,7 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Powered by TubeTranscript.io](https://img.shields.io/badge/Powered%20by-TubeTranscript.io-e11d48)](https://tubetranscript.io/?utm_source=github&utm_medium=awesome-youtube-ai-skills)
 
-> An awesome collection of AI Agent skills (Claude Code, Cursor) and an MCP server to fetch, summarize and repurpose YouTube transcripts, with Whisper transcription for videos that have no captions.
+> AI agent skills and an MCP server for YouTube: get the transcript of a video, summarize it, make subtitles, chapters and Shorts, and audit your own channel, in Claude Code, Cursor, Codex and more. Videos without captions are transcribed with Whisper.
 
 24 agent skills and one MCP server that let coding agents read YouTube videos: fetch the transcript (even when a
 video has no captions), save it with timestamps, and turn it into notes, subtitles, clips, chapters, scripts or a

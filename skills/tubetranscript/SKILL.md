@@ -1,7 +1,7 @@
 ---
 name: tubetranscript
-description: Read a YouTube video through its transcript with TubeTranscript, save it to transcripts/, and answer, quote or summarize from the parts you need, with ?t= links to the moments. Use when the user shares a YouTube link or an 11-character video ID, or asks what a specific video says. Videos without captions are transcribed from audio. Do not use for questions that involve no specific video.
-version: 0.5.0
+description: Get the transcript of a YouTube video, then summarize it, take notes, answer questions or pull exact quotes with links to the moment. Use when the user shares a YouTube link or an 11-character video ID and wants the video transcribed, summarized, turned into text, notes or subtitles (SRT, VTT), or asks what it says. Videos without captions are transcribed from audio. Saves to transcripts/ with TubeTranscript. Do not use for questions that involve no specific video.
+version: 0.5.1
 metadata:
   openclaw:
     emoji: "🎬"

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 (2026-12-31)
+
+- Descriptions rewritten around what people search for ("youtube transcript", "summarize a YouTube video", "video to
+  text", "SRT", "long video to Shorts", "YouTube analytics"): the plugin manifests and keywords, the README tagline and
+  the skills `tubetranscript`, `youtube-channel-numbers` and `youtube-shorts-cutter`. No behaviour change.
+- ClawHub: a display name, categories and topics that match searches. The slug stays `tubetranscript`.
+
 ## 0.5.0 (2026-12-31)
 
 - YouTube channel studio, 8 new skills: `youtube-studio` (the loop and the `studio/` folder), `youtube-channel-numbers`,

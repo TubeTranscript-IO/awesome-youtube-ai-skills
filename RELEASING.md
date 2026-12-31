@@ -31,7 +31,8 @@ spends one request, or none when the video is already cached for that team.
 2. Merge and deploy the main repository first when the skills rely on a new API behaviour (the scripts call
    production). Publishing before the deploy ships skills that fail for every user.
 3. Optional live check with your own key: `node skills/youtube-transcript/scripts/transcript.mjs jNQXAC9IVRw --out /tmp/t`.
-4. Claude directory, **before** `main`: the directory follows its own branch, `claude-directory`, which has the same plugin
+4. Claude directory, **before** `main`, only once the plugin itself is submitted there (on 2026-12-31 only the MCP
+   server was; skip this step until then): the directory follows its own branch, `claude-directory`, which has the same plugin
    name and version but not the skills in `EXCLUDED` of `scripts/build-claude-directory.mjs` (each with its reason). It
    lives in a separate worktree, so the two branches cannot be mixed up. From the main repository:
 
@@ -71,9 +72,12 @@ spends one request, or none when the video is already cached for that team.
    `npm i -g clawhub`):
 
    ```bash
-   clawhub skill publish skills/tubetranscript --slug tubetranscript --name TubeTranscript --version <version> --changelog "<summary>" --dry-run --json
-   clawhub skill publish skills/tubetranscript --slug tubetranscript --name TubeTranscript --version <version> --changelog "<summary>"
+   clawhub skill publish skills/tubetranscript --slug tubetranscript --name "YouTube Transcript & Video Summarizer - TubeTranscript" --categories research,knowledge --topics "youtube summary,transcribe video to text,subtitles srt captions,youtube notes,youtube mcp" --version <version> --changelog "<summary>" --dry-run --json
+   clawhub skill publish skills/tubetranscript --slug tubetranscript --name "YouTube Transcript & Video Summarizer - TubeTranscript" --categories research,knowledge --topics "youtube summary,transcribe video to text,subtitles srt captions,youtube notes,youtube mcp" --version <version> --changelog "<summary>"
    ```
+
+   ClawHub search ranks the slug and `--name` first, then topics and category, then the description, so keep the words
+   people search for ("youtube transcript", "video summarizer") in the name. Do not rename the slug: installs use it.
 
    The dry run worked without a login with CLI 0.27.0 and lists `fileCount` (4: `SKILL.md`, two `references/` files
    and the script; `.clawhubignore` leaves `evals/` out). ClawHub distributes every skill under MIT-0. Check the security scan on the

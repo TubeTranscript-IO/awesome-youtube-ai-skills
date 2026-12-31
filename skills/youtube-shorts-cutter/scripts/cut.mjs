@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.5.0';
+const VERSION = '0.5.1';
 const MIN_SECONDS = 3, MAX_SECONDS = 180;
 const LINE_WIDTH = 26;
 // Chinese, Japanese and Korean characters take about two Latin letters of width.

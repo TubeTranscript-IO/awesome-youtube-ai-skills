@@ -1,6 +1,6 @@
 ---
 name: youtube-shorts-cutter
-description: Cut finished vertical Shorts out of a long video file on the user's computer - 1080x1920 MP4 with burned-in captions, an on-screen hook and even loudness - using ffmpeg. Use whenever a creator wants Shorts, Reels or TikToks made or exported from their own podcast, interview, talk or tutorial recording, not only a list of moments. Needs the original video file; it does not download from YouTube.
+description: Turn a long video into vertical YouTube Shorts, Reels or TikToks - finished 1080x1920 MP4 clips with burned-in captions, an on-screen hook and even loudness, cut with ffmpeg on the user's computer. Use whenever a creator wants Shorts made or exported from their own podcast, interview, talk or tutorial recording, not only a list of moments. Needs the original video file; it does not download from YouTube.
 ---
 
 # YouTube Shorts cutter

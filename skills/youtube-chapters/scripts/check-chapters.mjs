@@ -6,7 +6,7 @@
 import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.5.0';
+const VERSION = '0.5.1';
 const MIN_CHAPTERS = 3;
 const MIN_SECONDS = 10;
 const LINE = /^\s*(?:[-*]\s*)?\(?((?:\d{1,2}:)?\d{1,2}:\d{2})\)?\s*(?:[-–—:|]\s*)?(.*\S)?\s*$/;

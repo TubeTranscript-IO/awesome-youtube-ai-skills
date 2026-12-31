@@ -1,8 +1,8 @@
 {
   "name": "tubetranscript",
   "displayName": "TubeTranscript",
-  "version": "0.5.0",
-  "description": "Read YouTube videos in your agent: save transcripts as files (videos without captions are transcribed from audio), then turn them into notes, subtitles, chapters, clips and scripts. Plan and review your own YouTube channel, and cut Shorts from your own recordings. Includes the TubeTranscript MCP server (sign in with OAuth).",
+  "version": "0.5.1",
+  "description": "Get YouTube transcripts and video summaries in your agent: transcripts saved as files (videos without captions are transcribed from audio), then notes, subtitles (SRT), chapters, clips and scripts. For creators: YouTube channel analytics and audits, competitor reviews, video ideas, and Shorts cut from your own recordings. Includes the TubeTranscript MCP server (sign in with OAuth).",
   "author": {
     "name": "TubeTranscript",
     "email": "support@tubetranscript.io",
@@ -11,7 +11,7 @@
   "homepage": "https://tubetranscript.io/youtube-transcript-mcp",
   "repository": "https://github.com/TubeTranscript-IO/awesome-youtube-ai-skills",
   "license": "MIT",
-  "keywords": ["youtube", "transcript", "subtitles", "mcp", "video", "whisper"],
+  "keywords": ["youtube", "youtube-transcript", "transcript", "video-summary", "subtitles", "srt", "youtube-shorts", "youtube-analytics", "content-creator", "mcp"],
   "icon": "./assets/logo.svg",
   "documentationUrl": "https://tubetranscript.io/docs/mcp",
   "supportUrl": "https://tubetranscript.io/contact",

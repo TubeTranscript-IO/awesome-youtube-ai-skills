@@ -1,6 +1,6 @@
 {
   "name": "tubetranscript",
-  "description": "TubeTranscript plugin: YouTube transcript skills and the TubeTranscript MCP server.",
+  "description": "YouTube transcript, summary and creator skills, plus the TubeTranscript MCP server.",
   "owner": {
     "name": "TubeTranscript",
     "email": "support@tubetranscript.io",
@@ -10,7 +10,7 @@
     {
       "name": "tubetranscript",
       "source": "./",
-      "description": "Read YouTube videos in your agent: transcripts saved as files, notes, subtitles, chapters, clips and scripts, plus the TubeTranscript MCP server.",
+      "description": "YouTube transcripts and video summaries in your agent, saved as files, then notes, subtitles (SRT), chapters, Shorts and scripts. Channel audits and video ideas for creators, plus the TubeTranscript MCP server.",
       "category": "productivity"
     }
   ]

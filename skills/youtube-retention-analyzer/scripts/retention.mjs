@@ -7,7 +7,7 @@
 import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.5.0';
+const VERSION = '0.5.1';
 const INTRO_SECONDS = 30;
 
 class Stop extends Error { constructor(code, message) { super(message); this.code = code; } }

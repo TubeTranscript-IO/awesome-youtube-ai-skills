@@ -1,6 +1,6 @@
 ---
 name: youtube-channel-numbers
-description: Read the user's own YouTube channel numbers from YouTube Studio in their browser - views, impressions, click-through rate, watch time, traffic sources and audience retention - with Claude in Chrome or the browser built into their agent, and save them for analysis. Use whenever a creator wants their own channel or video stats analysed, asks to open or read YouTube Studio, or another skill needs private numbers. Read only; not for other people's channels.
+description: Get YouTube analytics for your own channel from YouTube Studio in the browser - views, impressions, click-through rate (CTR), watch time, traffic sources and audience retention - with Claude in Chrome or the browser built into the agent, and save them for analysis. Use whenever a creator wants their own channel or video stats analysed, asks to open or read YouTube Studio, or another skill needs private numbers. Read only; not for other people's channels.
 ---
 
 # Read your channel numbers from YouTube Studio
