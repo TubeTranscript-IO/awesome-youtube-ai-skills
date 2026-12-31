@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.0 (2026-12-31)
+
+- YouTube channel studio, 8 new skills: `youtube-studio` (the loop and the `studio/` folder), `youtube-channel-numbers`,
+  `youtube-channel-audit`, `youtube-competitor-review`, `youtube-idea-board`, `youtube-video-review`,
+  `youtube-shorts-cutter` and `youtube-video-builder`. The user's own agent does all the AI work; no skill sends the user
+  to a server AI tool any more (`tests/check-skills.mjs` checks it).
+- `youtube-channel-numbers`: reads YouTube Studio in the user's own browser (Claude in Chrome or the agent's built-in
+  browser), read only and after the user agrees; Studio exports are the fallback. No Google sign-in or new host.
+- `youtube-shorts-cutter/scripts/cut.mjs`: vertical clips with burned-in captions from a local file; links are refused.
+- Fix: `youtube-retention-analyzer` read a 0-1 export as percentages when a rewatched opening passed 150%.
+- Fix: every bundled script did nothing and exited 0 when run through a symlinked skill folder.
+- Fix: `youtube-retention-analyzer` rescaled cells marked `%` when most of them were very low.
+- `scripts/build-claude-directory.mjs`: the copy of the plugin that Anthropic's directory follows, without
+  `youtube-video-builder`. HyperFrames is pinned to an exact version.
+- Plan wording that stays true across the pricing change: the MCP AI tools and `transcribe_url` are described as
+  "paid plan" features, not "Pro". API keys are still described as Pro, which they stay.
+  `tests/check-skills.mjs` fails if a skill or the README ties those tools to Pro again. No API or script change.
+
 ## 0.4.0 (2026-12-08)
 
 - New skill `tubetranscript`: one skill that reads a YouTube video, for users who install a single skill (ClawHub,

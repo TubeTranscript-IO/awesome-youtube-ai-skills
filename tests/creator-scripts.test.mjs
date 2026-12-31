@@ -108,6 +108,20 @@ test('retention: finds the steepest dip and spike after the intro and attaches t
   assert.ok(json.intro.lost_in_first_30s > 25);
 });
 
+test('retention: a 0-1 file with a rewatched opening above 1.5 is still read as ratios', async () => {
+  const cwd = dir();
+  const rows = Array.from({ length: 10 }, (_, i) => `${(i + 1) / 10},${i === 0 ? 1.8 : 1 - i / 20}`).join('\n');
+  const { code, json } = await run(RETENTION, [write(cwd, 'r.csv', `position,audience retention\n${rows}\n`), '--duration', '600'], cwd);
+  assert.equal(code, 0); assert.equal(json.position_scale, 'ratio'); assert.equal(json.intro.retention_at_start, 180);
+});
+
+test('retention: cells with a percent sign are never rescaled, however low most of them are', async () => {
+  const cwd = dir();
+  const csv = write(cwd, 'r.csv', 'position,audience retention\n0,100%\n0.2,10%\n0.4,1%\n0.6,1%\n0.8,0.5%\n1,0.2%\n');
+  const { code, json } = await run(RETENTION, [csv, '--duration', '600'], cwd);
+  assert.equal(code, 0); assert.equal(json.intro.retention_at_start, 100);
+});
+
 test('retention: relative positions without a length, or unknown columns, are explained', async () => {
   const cwd = dir();
   const csv = write(cwd, 'r.csv', retentionCsv([[0, 100], [0.25, 80], [0.5, 70], [0.75, 60], [1, 50]]));

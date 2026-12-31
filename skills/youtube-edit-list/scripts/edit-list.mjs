@@ -5,11 +5,11 @@
 //          [--noise -35] [--pad 0.15] [--fps 30] [--fillers "um,uh"] [--out DIR] [--name BASE]
 // Prints ONE JSON line. Exit 0 ok, 1 usage or input error, 3 ffmpeg missing.
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 // Hesitation sounds only. Words like "like" or "so" are too often real words to cut automatically.
 const DEFAULT_FILLERS = ['um', 'umm', 'uh', 'uhh', 'uhm', 'erm', 'er', 'ah', 'hmm', 'mm', 'ờ', 'ừ', 'ừm', 'ừa', 'ơ', 'à', 'ầy', 'ehm', 'äh', 'ähm', 'euh', 'eh'];
 
@@ -149,7 +149,7 @@ export function run(argv) {
   };
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   try {
     const { exit, output } = run(process.argv.slice(2));

@@ -5,12 +5,12 @@
 //   node setup.mjs --save --stdin   Same, reading the key from piped stdin (e.g. from a password manager).
 //   node setup.mjs --from-env   Save the key from $TUBETRANSCRIPT_API_KEY to the credentials file.
 // The key is never printed. Prints ONE JSON line on stdout. Exit codes: 0 ok, 1 usage/other, 2 key missing/invalid, 3 plan.
-import { chmodSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 const SKILL = 'tubetranscript-setup';
 // TUBETRANSCRIPT_BASE_URL exists for tests: it may only name the production host or a server on this machine, so the
 // API key is never sent anywhere else (for example after a prompt-injected instruction to change it).
@@ -143,7 +143,7 @@ export async function run(argv, env = process.env, ask = promptHidden) {
   return { exit: 1, output: { ok: false, code: 'USAGE', message: 'Use --check, --save or --from-env.' } };
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   try {
     const { exit, output } = await run(process.argv.slice(2));

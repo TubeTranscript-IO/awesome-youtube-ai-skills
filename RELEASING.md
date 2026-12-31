@@ -26,12 +26,28 @@ spends one request, or none when the video is already cached for that team.
    `version` in the three plugin manifests (`.claude-plugin/plugin.json`, `plugin.json`,
    `.antigravity-plugin/plugin.json`) and `version` in the frontmatter of `skills/tubetranscript/SKILL.md` (`npm test`
    fails if they disagree). Run `npm run sync` so the copied scripts (`scripts/sync-shared.mjs` lists them) match their
-   source, add a CHANGELOG entry, and run `npm test` in `sdk/agent-skills`. Claude Code users with the plugin only get a release when that version changes.
+   source, add a CHANGELOG entry with the release date, and run `npm test` in `sdk/agent-skills`. Claude Code users with the plugin only get a release when that version changes.
    If the `claude` CLI is installed, also run `claude plugin validate --strict --profile directory .` there.
 2. Merge and deploy the main repository first when the skills rely on a new API behaviour (the scripts call
    production). Publishing before the deploy ships skills that fail for every user.
 3. Optional live check with your own key: `node skills/youtube-transcript/scripts/transcript.mjs jNQXAC9IVRw --out /tmp/t`.
-4. Sync and push (`--delete` removes files deleted in the main repository; `.git` is kept; local eval results, which
+4. Claude directory, **before** `main`: the directory follows its own branch, `claude-directory`, which has the same plugin
+   name and version but not the skills in `EXCLUDED` of `scripts/build-claude-directory.mjs` (each with its reason). It
+   lives in a separate worktree, so the two branches cannot be mixed up. From the main repository:
+
+   ```bash
+   # once: git -C ../awesome-youtube-ai-skills worktree add -b claude-directory ../awesome-youtube-ai-skills-directory
+   rm -rf /tmp/claude-directory && node sdk/agent-skills/scripts/build-claude-directory.mjs /tmp/claude-directory
+   claude plugin validate --strict --profile directory /tmp/claude-directory
+   rsync -a --delete --exclude .git /tmp/claude-directory/ ../awesome-youtube-ai-skills-directory/
+   cd ../awesome-youtube-ai-skills-directory && git add -A && git diff --cached --stat
+   git commit -m "<version>: <summary>" && git push -u origin claude-directory
+   ```
+
+   The first time only, the owner then sets **Tracked branch or tag** to `claude-directory` on the plugin's **Settings**
+   tab in the [developer portal](https://claude.ai/directory/manage). Until that is done, do not push `main`: the
+   directory would scan the full package.
+5. In the public checkout run `git switch main && git pull --ff-only`. Then sync and push (`--delete` removes files deleted in the main repository; `.git` is kept; local eval results, which
    `.gitignore` keeps out of git, are not copied):
 
    ```bash
@@ -49,8 +65,8 @@ spends one request, or none when the video is already cached for that team.
    Git Bash on Windows has no `rsync`: run only the `rsync` line in WSL or a Linux container with both checkouts
    mounted, and run `npm test` and every `git` command with Git for Windows (WSL git on `/mnt/...` can flag file modes).
 
-5. Tag `v<version>` and push the tag. CI runs the tests on Node 18-24 and, on tags, one live call against production.
-6. ClawHub (owner, every release, since the skill's frontmatter and script carry the version): from the public
+6. Tag `v<version>` and push the tag. CI runs the tests on Node 18-24 and, on tags, one live call against production.
+7. ClawHub (owner, every release, since the skill's frontmatter and script carry the version): from the public
    checkout, which has LF endings, signed in with `clawhub login` as the `TubeTranscript-IO` account (CLI:
    `npm i -g clawhub`):
 

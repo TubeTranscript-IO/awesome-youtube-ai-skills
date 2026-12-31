@@ -7,12 +7,12 @@
 // so YouTube only). --via names the skill that ran
 // the script (e.g. youtube-to-srt), sent in the X-TubeTranscript-Client header.
 // Exit codes: 0 saved, 1 usage/other, 2 API key missing/invalid, 3 plan or quota, 4 video error, 5 still processing.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 const SKILL = 'youtube-transcript';
 // TUBETRANSCRIPT_BASE_URL exists for tests: it may only name the production host or a server on this machine, so the
 // API key is never sent anywhere else (for example after a prompt-injected instruction to change it).
@@ -264,7 +264,7 @@ export async function run(argv, env = process.env) {
   };
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   try {
     const { exit, output } = await run(process.argv.slice(2));

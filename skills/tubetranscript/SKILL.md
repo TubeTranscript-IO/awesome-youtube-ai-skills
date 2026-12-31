@@ -1,7 +1,7 @@
 ---
 name: tubetranscript
 description: Read a YouTube video through its transcript with TubeTranscript, save it to transcripts/, and answer, quote or summarize from the parts you need, with ?t= links to the moments. Use when the user shares a YouTube link or an 11-character video ID, or asks what a specific video says. Videos without captions are transcribed from audio. Do not use for questions that involve no specific video.
-version: 0.4.0
+version: 0.5.0
 metadata:
   openclaw:
     emoji: "🎬"
@@ -46,7 +46,7 @@ a transcript, say you cannot read it yet and help the user connect TubeTranscrip
 ## 2. With the MCP tools (free connection)
 
 1. Call `get_transcript` with `video_url` (or `video_id`). For a TikTok, Instagram or Facebook link, call
-   `transcribe_url` with `url` (Pro plan; a free account gets `PLAN_UPGRADE_REQUIRED`: tell the user).
+   `transcribe_url` with `url` (paid plans; a free account gets `PLAN_UPGRADE_REQUIRED`: tell the user).
 2. If `status` is `processing`, the video has no captions and is being transcribed from audio. Tell the user, wait
    about a minute and call again with the same video: it picks up the same job and costs nothing extra.
 3. Long transcripts come in parts. While `next_offset` is not null, call again with `offset` = `next_offset` and

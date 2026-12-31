@@ -87,6 +87,40 @@ for (const [, listed] of readme.matchAll(/--skill ([a-z0-9-]+)/g)) {
 }
 const stated = readme.match(/^(\d+) agent skills/m)?.[1];
 if (Number(stated) !== names.length) problems.push(`README.md: says ${stated} agent skills, skills/ has ${names.length}`);
+// Plan names. API keys are Pro's in every pricing, but the MCP AI tools and transcribe_url open on the entry paid plan
+// (Pro today, Plus once pricing v2 is on), and these files ship outside the app's pricing switch: they say "paid plan"
+// for those tools so they stay true across the change.
+// Read on whitespace-collapsed text, so a phrase split by a wrapped line is still caught.
+const PRO_GATED_TOOLS = new RegExp([
+  String.raw`\bPro (?:and|or) (?:above|higher|up)\b`, String.raw`\bPro tools?\b`, String.raw`\bPro users (?:can|get|have)\b`, String.raw`\(Pro plan;`,
+  String.raw`\bAI tools (?:on|need|needs|require|requires) Pro\b`,
+  // transcribe_url tied to Pro in the same sentence, unless that Pro is about an API key ("Pro API key", "API key, Pro").
+  String.raw`\x60transcribe_url\x60[^.]{0,80}?(?<!API key, )\bPro\b(?! API key)`,
+].join('|'));
+const proGated = text => text.replace(/\s+/g, ' ').match(PRO_GATED_TOOLS)?.[0];
+// The check checks itself: the phrasings removed in the pricing change and their variants are caught, the API-key
+// sentences that stay are not.
+for (const bad of ['| Pro and above | `transcribe_url`', 'on Pro or higher', 'Pro and up', 'A Pro tool (`transcribe_url`)', 'Pro users can call',
+  '`transcribe_url` with `url` (Pro plan; a free', '`transcribe_url` on\nPro', 'AI tools need Pro.', '`transcribe_url` and the AI tools on Pro and above']) {
+  if (!proGated(bad)) problems.push(`check-skills: PRO_GATED_TOOLS misses ${JSON.stringify(bad)}`);
+}
+for (const good of ['It needs an API key (Pro).', '`transcribe_url` on a paid plan), when available. **The script** (needs an API key, Pro)',
+  '`transcribe_url` on a paid plan, or a Pro API key for the scripts', 'Premiere Pro', 'Pro users create a key at', 'A paid-plan tool (AI tools such as `create_mindmap`)']) {
+  if (proGated(good)) problems.push(`check-skills: PRO_GATED_TOOLS flags ${JSON.stringify(good)}`);
+}
+const markdown = dir => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.name === 'evals' ? []
+  : entry.isDirectory() ? markdown(join(dir, entry.name)) : entry.name.endsWith('.md') ? [join(dir, entry.name)] : []);
+for (const file of [join(root, 'README.md'), ...markdown(join(root, 'skills'))]) {
+  const hit = proGated(read(file));
+  if (hit) problems.push(`${file.slice(root.length + 1)}: "${hit}": say "paid plan" for the MCP AI tools and transcribe_url, keep Pro for API keys`);
+}
+// AI work belongs to the user's own agent: skills use the server for data only (transcripts, comments, channel lists).
+// tubetranscript-setup names one tool to explain an error message.
+const SERVER_AI_TOOLS = /\b(?:analyze_hook|extract_hooks|find_moments|create_mindmap|summarize_video|translate_subtitles|generate_(?:titles|chapters|description|brand_voice_blog))\b/;
+for (const file of markdown(join(root, 'skills'))) {
+  const hit = read(file).match(SERVER_AI_TOOLS)?.[0];
+  if (hit && !file.includes('tubetranscript-setup')) problems.push(`${file.slice(root.length + 1)}: do not send users to the server AI tool ${hit}`);
+}
 // Skills install one folder at a time, so a shared script is copied into each skill that runs it (scripts/sync-shared.mjs).
 for (const { source, copy } of staleCopies()) problems.push(`${copy} differs from ${source}: run npm run sync`);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }

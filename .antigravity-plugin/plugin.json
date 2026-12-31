@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "tubetranscript",
   "displayName": "TubeTranscript",
-  "version": "0.4.0",
-  "description": "Save YouTube transcripts as files, then turn them into notes, subtitles, chapters, clips and scripts. Includes the TubeTranscript MCP server.",
+  "version": "0.5.0",
+  "description": "Save YouTube transcripts as files, then turn them into notes, subtitles, chapters, clips and scripts. Plan and review your own YouTube channel, and cut Shorts from your own recordings. Includes the TubeTranscript MCP server.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Summarize this YouTube video with timestamped links: https://www.youtube.com/watch?v=jNQXAC9IVRw",

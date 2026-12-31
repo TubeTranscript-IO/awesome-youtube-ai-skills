@@ -12,7 +12,7 @@ the conversation.** Save it, then read only the parts you need. A one-hour video
 
 Pick the path by what the task needs:
 
-1. **The TubeTranscript MCP tools** (`get_transcript`, and `transcribe_url` on Pro), when they are available (for
+1. **The TubeTranscript MCP tools** (`get_transcript`, and `transcribe_url` on a paid plan), when they are available (for
    example when TubeTranscript was installed as a plugin, or connected with a sign-in) and the task does not need
    times. `get_transcript` is free with a verified email and needs no API key. See "With the MCP tools" below.
 2. **The script** (needs an API key, Pro), if you can run shell commands, when the task needs times (timestamps,
@@ -49,7 +49,7 @@ Tell the user the title, duration and where the file is. Do not print the transc
 ### With the MCP tools (free connection)
 
 1. Call `get_transcript` with `video_url` or `video_id` for a YouTube video, or `transcribe_url` with `url` for a
-   TikTok, Instagram or Facebook link (Pro and above; a free account gets `PLAN_UPGRADE_REQUIRED`: tell the user).
+   TikTok, Instagram or Facebook link (paid plans; a free account gets `PLAN_UPGRADE_REQUIRED`: tell the user).
 2. If `status` is `processing`, the video has no captions and is being transcribed from audio. Tell the user, wait
    about a minute and call again with the same video: it picks up the same job and costs nothing extra.
 3. Long transcripts come in parts of up to 60,000 characters. While `next_offset` is not null, call again with
@@ -103,8 +103,9 @@ Videos without captions are transcribed from audio, which takes a few minutes. T
 
 ## Notes
 
-- Quota: each new video counts as one request against the user's daily allowance (free: 15 per 24 hours, 3 of them
-  transcribed from audio; Pro: 100). Fetching a video again, or waiting for a running job, costs nothing.
+- Quota: each new video counts as one request against the user's daily allowance. A video without captions also
+  uses AI minutes, counted from the video's length. Fetching a video again, or waiting for a running job, costs
+  nothing. The allowances per plan are on the pricing page linked below.
 - The key is read from `TUBETRANSCRIPT_API_KEY`, else from `./.env`, else from `~/.config/tubetranscript/credentials`. Never print
   it, never write it into the project, never commit it.
 - Plans and limits: https://tubetranscript.io/pricing?utm_source=agent-skills&utm_medium=youtube-transcript

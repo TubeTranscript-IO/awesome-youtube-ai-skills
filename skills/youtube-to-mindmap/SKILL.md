@@ -47,7 +47,3 @@ out of every label except the root's `(( ))`, and indent with two spaces per lev
 If the user names another tool, use its format: Markmap (`#`/`##` headings and `-` bullets, for markmap.js or the
 VS Code extension), OPML (XMind, MindNode, MindManager) or a nested Markdown list. Save the map as
 `transcripts/<video_id>.mindmap.md` (or `.opml`) and tell the user the path.
-
-## Optional
-
-Pro users can call the server tool `create_mindmap` (MCP, spends AI runs) with the `job_id` from the transcript header.

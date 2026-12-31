@@ -12,7 +12,7 @@ API key gives.
 |---|---|---|
 | Cost | Free account, verified email | Pro plan |
 | Allowance | 15 transcripts per 24 hours, 3 of them transcribed from audio | 100 requests per 24 hours per team |
-| Gives | Plain-text transcripts (`get_transcript`), YouTube comments and channel videos (`get_video_comments`, `get_channel_videos`); `transcribe_url` and the AI tools on Pro and above | Timed segments: timestamps, SRT/VTT, chapters, clip lists; works in any shell and in CI |
+| Gives | Plain-text transcripts (`get_transcript`), YouTube comments and channel videos (`get_video_comments`, `get_channel_videos`); `transcribe_url` and the AI tools on a paid plan | Timed segments: timestamps, SRT/VTT, chapters, clip lists; works in any shell and in CI |
 | Sign-in | In the browser (OAuth); no key to copy | Key from the dashboard, kept out of the chat |
 
 ## A. Free: connect the MCP server (recommended to start)
@@ -66,8 +66,9 @@ and the link; do not retry in a loop.
 | `error` | What it means | What to do |
 |---|---|---|
 | `EMAIL_VERIFICATION_REQUIRED` | The account's email is not verified. | Share `verify_url`: Security settings sends a link; open it in the same browser, then try again. |
-| `PLAN_UPGRADE_REQUIRED` | A Pro tool (AI tools such as `create_mindmap`), or the free plan is paused. | Use the free tools, or share `upgrade_url`. |
+| `PLAN_UPGRADE_REQUIRED` | A paid-plan tool (AI tools such as `create_mindmap`), or the free plan is paused. | Use the free tools, or share `upgrade_url`. |
 | `RATE_LIMIT_EXCEEDED` | The 24-hour allowance is used up. | Share `resets_at` and `upgrade_url`. |
+| `AI_MINUTES_DAILY`, `AI_MINUTES_POOL` | The video has no captions and the AI minutes left (today, or for the plan's 30 days) do not cover its length. | Tell the user the `message`. Videos with captions still work. |
 
 If the tools stop working after the user changed accounts, they can disconnect the app under Security settings in the
 TubeTranscript dashboard and connect again.
