@@ -58,5 +58,5 @@ user a short summary with the top pick.
 
 ## Optional
 
-- Pro users can also call the server tool `find_moments` (MCP, spends AI runs) for a second opinion.
+- To cut the clips from the original video file, use the `youtube-shorts-cutter` skill.
 - Web version: https://tubetranscript.io/youtube-shorts-moment-finder?utm_source=agent-skills&utm_medium=youtube-shorts-finder

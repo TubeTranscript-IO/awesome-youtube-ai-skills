@@ -42,5 +42,5 @@ Save the draft as `transcripts/<video_id>.<format>.md` and show the user the hea
 
 ## Optional
 
-Pro users can call the server tool `generate_brand_voice_blog` (MCP) to write in a saved brand voice. Web version:
+Write with your own model; no server AI tool is needed. Web version:
 https://tubetranscript.io/youtube-to-blog-post?utm_source=agent-skills&utm_medium=youtube-to-newsletter

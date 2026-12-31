@@ -9,7 +9,7 @@ A refusal is a normal tool result whose text is JSON with an `error` field.
 | `error` | What it means | What to do |
 |---|---|---|
 | `EMAIL_VERIFICATION_REQUIRED` | The account's email is not verified. | Share `verify_url`: Security settings sends a link; open it in the same browser, then try again. |
-| `PLAN_UPGRADE_REQUIRED` | A Pro tool (`transcribe_url`, the AI tools), or the free plan is paused. | Use `get_transcript` for YouTube links, or share `upgrade_url`. |
+| `PLAN_UPGRADE_REQUIRED` | A paid-plan tool (`transcribe_url`, the AI tools), an API key whose team's plan has no API access, or the free plan is paused. | Use `get_transcript` for YouTube links, connect with the sign-in instead of a key, or share `upgrade_url`. |
 | `RATE_LIMIT_EXCEEDED` | The 24-hour allowance is used up. | Share `resets_at` and `upgrade_url`. |
 
 A result with `status: processing` is not an error: the video is being transcribed from audio. Call again in about a

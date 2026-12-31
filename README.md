@@ -5,7 +5,7 @@
 
 > An awesome collection of AI Agent skills (Claude Code, Cursor) and an MCP server to fetch, summarize and repurpose YouTube transcripts, with Whisper transcription for videos that have no captions.
 
-16 agent skills and one MCP server that let coding agents read YouTube videos: fetch the transcript (even when a
+23 agent skills and one MCP server that let coding agents read YouTube videos: fetch the transcript (even when a
 video has no captions), save it with timestamps, and turn it into notes, subtitles, clips, chapters, scripts or a
 retention report. Built for `agentic-workflows` in `claude-code`, `cursor-ide`, Codex and every agent the
 [skills CLI](https://github.com/vercel-labs/skills) supports, on top of the
@@ -23,7 +23,6 @@ Or take all of them:
 npx skills add TubeTranscript-IO/awesome-youtube-ai-skills
 ```
 
-On OpenClaw, install it from ClawHub: see [Install from ClawHub (OpenClaw)](#install-from-clawhub-openclaw).
 Or install everything as one plugin (skills plus the MCP server) in Claude Code, Codex or Antigravity: see
 [Install as a plugin](#install-as-a-plugin).
 
@@ -32,12 +31,12 @@ Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.
 ## Contents
 
 - [Install as a plugin](#install-as-a-plugin)
-- [Install from ClawHub (OpenClaw)](#install-from-clawhub-openclaw)
 - [Why this repository is awesome?](#-why-this-repository-is-awesome)
 - [MCP Server & Agent Skills Directory](#️-mcp-server--agent-skills-directory)
   - [MCP server](#mcp-server)
   - [Transcripts and subtitles](#transcripts-and-subtitles)
   - [Research and repurposing](#research-and-repurposing)
+  - [YouTube channel studio](#youtube-channel-studio)
   - [YouTube creator workflow](#youtube-creator-workflow)
 - [Quick Start & API Key](#-quick-start--api-key)
 - [FAQ](#faq)
@@ -45,7 +44,7 @@ Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.
 
 ## Install as a plugin
 
-The plugin `tubetranscript` bundles the 16 skills below and the TubeTranscript MCP server
+The plugin `tubetranscript` bundles the 23 skills below and the TubeTranscript MCP server
 (`https://tubetranscript.io/api/mcp`, Streamable HTTP). The MCP server signs you in with OAuth in the browser: a free
 account with a verified email works, and the plugin asks for no API key. The `npx skills add` install above keeps
 working as before.
@@ -79,25 +78,6 @@ Antigravity registers its own OAuth client with TubeTranscript and opens the sig
 What the plugin adds: the skills (Markdown instructions plus small Node scripts that run only when a skill tells the
 agent to run them) and one MCP server connection. It adds no hooks, no background processes and no settings changes.
 
-## Install from ClawHub (OpenClaw)
-
-The `tubetranscript` skill is also published on [ClawHub](https://clawhub.ai), the OpenClaw skill registry:
-
-```bash
-npx clawhub@latest install tubetranscript
-```
-
-Then connect the free MCP server to OpenClaw with a sign-in (the skill gives these steps too):
-
-```bash
-openclaw mcp set tubetranscript '{"url":"https://tubetranscript.io/api/mcp","transport":"streamable-http","auth":"oauth"}'
-openclaw mcp login tubetranscript
-```
-
-The skill runs only when you share a YouTube link or video ID, or ask about a specific video; it does not call
-TubeTranscript for other questions. It declares what it uses: `node` for its bundled script, and an optional
-`TUBETRANSCRIPT_API_KEY` (Pro, for timestamps and SRT/VTT) that it never asks you to paste into the chat. The ClawHub
-copy carries ClawHub's license, MIT-0.
 
 ## 🌟 Why this repository is awesome?
 
@@ -131,7 +111,7 @@ transcript from CI runners and cloud sandboxes. Python user? The
 | From AWS, GCP, Vercel, CI | ❌ often `RequestBlocked` | ✅ |
 | TikTok, Instagram, Facebook links | ❌ | ✅ (speech transcription) |
 | SRT / VTT with clean cue times | Formatter for existing captions | ✅ `youtube-to-srt` |
-| Summaries, chapters, clips, scripts | ❌ | ✅ 16 skills |
+| Summaries, chapters, clips, scripts | ❌ | ✅ 23 skills |
 
 ## 🛠️ MCP Server & Agent Skills Directory
 
@@ -147,7 +127,7 @@ agent cannot run scripts, or alongside the skills. The plugin connects it for yo
 | Plan | Tools |
 |---|---|
 | Free account (OAuth sign-in) | `get_transcript` (YouTube URL or ID), `get_video_comments`, `get_channel_videos` |
-| Pro and above | `transcribe_url` (TikTok, Instagram, Facebook) and the AI tools (`extract_hooks`, `create_mindmap`, `generate_brand_voice_blog` and other creator tools, by `job_id`) |
+| Paid plans | `transcribe_url` (TikTok, Instagram, Facebook) and the AI tools (`extract_hooks`, `create_mindmap`, `generate_brand_voice_blog` and other creator tools, by `job_id`) |
 
 **Free: connect with a sign-in (OAuth).** No key to copy: the first time, your agent opens TubeTranscript in the
 browser, where you sign in (or create a free account, verify your email) and click Allow. Daily allowances per plan:
@@ -179,7 +159,7 @@ OpenClaw (then `openclaw mcp login tubetranscript`, or ask the agent to connect 
 openclaw mcp set tubetranscript '{"url":"https://tubetranscript.io/api/mcp","transport":"streamable-http","auth":"oauth"}'
 ```
 
-**Pro: an API key in a header**, optional, for clients without OAuth (Windsurf, n8n) or to use the Pro tools from
+**Pro: an API key in a header**, optional, for clients without OAuth (Windsurf, n8n) or to use the AI tools from
 scripts. Put your own key in place of the placeholder (see the
 [MCP docs](https://tubetranscript.io/docs/mcp?utm_source=github&utm_medium=awesome-youtube-ai-skills)):
 
@@ -303,6 +283,85 @@ npx skills add TubeTranscript-IO/awesome-youtube-ai-skills --skill youtube-conte
 
 Ask: *"My video gets fewer views than this one. What am I missing?"*
 
+### YouTube channel studio
+
+### youtube-studio
+
+Runs the whole loop for a channel: numbers, competitors, ideas, script, video, packaging, results. It keeps a `studio/`
+folder with the channel profile, idea board and lessons, and stops for your approval before the costly steps.
+
+```bash
+npx skills add TubeTranscript-IO/awesome-youtube-ai-skills --skill youtube-studio
+```
+
+Ask: *"Help me run my channel. What should I make next?"*
+
+### youtube-channel-numbers
+
+Reads your own numbers from YouTube Studio in your browser, with Claude in Chrome or your agent's built-in browser:
+views, impressions, click-through rate, watch time, traffic sources and retention. It only looks, changes nothing, and
+needs no Google project or API key. YouTube's terms restrict automated access, so it asks you first; a Studio export
+works too.
+
+```bash
+npx skills add TubeTranscript-IO/awesome-youtube-ai-skills --skill youtube-channel-numbers
+```
+
+Ask: *"Open YouTube Studio in my browser and review my last 90 days."*
+
+### youtube-channel-audit
+
+Finds which topics, formats and lengths work on a channel compared with its own usual result, and gives three actions
+with the evidence.
+
+```bash
+npx skills add TubeTranscript-IO/awesome-youtube-ai-skills --skill youtube-channel-audit
+```
+
+Ask: *"Audit my channel. What should I stop making?"*
+
+### youtube-competitor-review
+
+Breaks down someone else's video: opening, structure, what viewers praise and still ask, and three original openings
+for your channel.
+
+```bash
+npx skills add TubeTranscript-IO/awesome-youtube-ai-skills --skill youtube-competitor-review
+```
+
+Ask: *"Review this competitor video: https://youtu.be/…"*
+
+### youtube-idea-board
+
+Collects video ideas from comments, results and gaps, ranks them with evidence, avoids repeats and recommends one.
+
+```bash
+npx skills add TubeTranscript-IO/awesome-youtube-ai-skills --skill youtube-idea-board
+```
+
+Ask: *"Give me my next 5 video ideas from what viewers ask."*
+
+
+### youtube-shorts-cutter
+
+Cuts vertical 1080x1920 Shorts with captions out of your original recording with ffmpeg, ready to upload.
+
+```bash
+npx skills add TubeTranscript-IO/awesome-youtube-ai-skills --skill youtube-shorts-cutter
+```
+
+Ask: *"Cut the 3 best Shorts from raw/episode-12.mp4."*
+
+### youtube-video-review
+
+Finds whether a published video is held back by being shown, clicked or watched, and writes the fix.
+
+```bash
+npx skills add TubeTranscript-IO/awesome-youtube-ai-skills --skill youtube-video-review
+```
+
+Ask: *"Why did my last video underperform? Here is the Studio export."*
+
 ### YouTube creator workflow
 
 ### youtube-script-writer
@@ -420,10 +479,10 @@ Ask: *"Help me pitch an app-monitoring sponsor: 48k subs, 21k average views."*
      The path depends on your agent and on whether you installed with `-g`.
 3. **Ask your agent** about a video: *"Summarize https://www.youtube.com/watch?v=jNQXAC9IVRw."*
 
-The scripts need Node 18+ (you already have it if `npx` works) and have no dependencies. `youtube-edit-list` uses
-[ffmpeg](https://ffmpeg.org) for silences in media files.
+The scripts need Node 18+ (you already have it if `npx` works) and have no dependencies. `youtube-edit-list` and
+`youtube-shorts-cutter` use [ffmpeg](https://ffmpeg.org) on your media files.
 
-Plans and daily allowances (free account with a verified email, Pro and above):
+Plans and daily allowances (free account with a verified email, and the paid plans):
 [tubetranscript.io/pricing](https://tubetranscript.io/pricing?utm_source=github&utm_medium=awesome-youtube-ai-skills).
 Fetching a video your team already has costs nothing, and all the writing (summaries, scripts, clips, chapters) is
 done by your agent's own model from the saved transcript, so one video is one request.
@@ -449,7 +508,8 @@ terminal, so it never enters the chat. An agent with file access can still open 
 don't ask it to show them, and revoke the key in the dashboard if it ever ends up in a transcript or a commit.
 
 **Which credentials do the plugin and skills use?**
-The plugin and the MCP server use only the OAuth sign-in; no key is needed. An API key is optional (Pro) and is read
+The plugin and the MCP server use only the OAuth sign-in; no key is needed. `youtube-channel-numbers` uses the
+YouTube Studio session in your browser and never sees your password. An API key is optional (Pro) and is read
 only by three scripts, `youtube-transcript/scripts/transcript.mjs`, its copy in `tubetranscript/scripts/transcript.mjs`
 and `tubetranscript-setup/scripts/setup.mjs`: from
 the `TUBETRANSCRIPT_API_KEY` environment variable, else `./.env`, else
@@ -457,7 +517,7 @@ the `TUBETRANSCRIPT_API_KEY` environment variable, else `./.env`, else
 `tubetranscript.io` and never printed in full.
 
 **What data leaves my machine?**
-The video link and your API key go to `tubetranscript.io`. Requests carry an `X-TubeTranscript-Client` header with
+The video link and your API key go to `tubetranscript.io`. Numbers read from YouTube Studio in your browser go to your AI provider, not to TubeTranscript. Requests carry an `X-TubeTranscript-Client` header with
 the skill name and version so usage of these skills can be counted. See the
 [privacy policy](https://tubetranscript.io/privacy).
 
@@ -470,11 +530,12 @@ Every host the plugin, the skills and their scripts contact:
 | `tubetranscript.io` (`/api/mcp`) | The MCP server connection of the plugin, through your agent | MCP tool calls (video link or ID, `job_id`, tool inputs) with the OAuth access token from your sign-in |
 | `tubetranscript.io` (`/api/auth`, `/.well-known/…`) | Your agent and your browser, once, for the OAuth sign-in | OAuth discovery, client registration, sign-in and token requests |
 | `tubetranscript.io` (`/api/mcp/transcript`, `/api/mcp`) | `youtube-transcript/scripts/transcript.mjs` (and its copy `tubetranscript/scripts/transcript.mjs`) and `tubetranscript-setup/scripts/setup.mjs`, only with a Pro API key | The video link, the API key from `TUBETRANSCRIPT_API_KEY`, `./.env` or `$XDG_CONFIG_HOME/tubetranscript/credentials` (default `~/.config/tubetranscript/credentials`), and an `X-TubeTranscript-Client` header with the skill name and version |
+| `studio.youtube.com` | Your own browser, driven by your agent, only when `youtube-channel-numbers` is used and you agree | Ordinary page visits in your signed-in session. TubeTranscript receives none of it |
 
-Nothing else: no analytics, no telemetry, no other host. The scripts never contact YouTube, TikTok, Instagram or
-Facebook; the TubeTranscript service fetches the video on its servers. `youtube-edit-list` runs `ffmpeg` on a local
-media file, and `youtube-chapters` and `youtube-retention-analyzer` read local files only. The environment variable
-`TUBETRANSCRIPT_BASE_URL` (for tests) points the networked scripts at a server on your own machine instead of
+Our scripts contact no other host and send no analytics or telemetry. The transcript scripts never contact YouTube, TikTok, Instagram or
+Facebook; the TubeTranscript service fetches the video on its servers. `youtube-edit-list` and `youtube-shorts-cutter` run `ffmpeg` on a
+local media file, and `youtube-chapters` and `youtube-retention-analyzer` read local files only. The environment variable
+`TUBETRANSCRIPT_BASE_URL` (for tests) points the TubeTranscript scripts at a server on your own machine instead of
 `https://tubetranscript.io`; they refuse any other host, so the API key only goes to `tubetranscript.io`. Links in this README and in the skills (for example the pricing or dashboard pages) are
 only opened if you open them.
 

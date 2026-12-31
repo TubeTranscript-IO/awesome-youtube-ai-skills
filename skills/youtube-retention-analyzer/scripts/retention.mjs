@@ -4,11 +4,10 @@
 // Usage: node retention.mjs <retention.csv> --transcript FILE.md|FILE.json [--duration SECONDS]
 //          [--position-column NAME] [--retention-column NAME] [--top 5]
 // Prints ONE JSON line. Exit 0 ok, 1 usage or input error.
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 const INTRO_SECONDS = 30;
 
 class Stop extends Error { constructor(code, message) { super(message); this.code = code; } }
@@ -78,7 +77,10 @@ export function readPoints(rows, { duration, positionColumn, retentionColumn }) 
   if (relative && !duration) throw new Stop('DURATION_NEEDED', 'Positions are relative (percent or 0-1), so the video length is needed: pass --duration or --transcript.');
   const scale = !relative ? 1 : maxPos <= 1.0001 ? duration : duration / 100;
   const maxRet = Math.max(...points.map(pt => pt.retention));
-  const retScale = maxRet <= 1.5 ? 100 : 1;
+  // Rewatched openings can pass 1.5 in a 0-1 file, so without a percent sign the middle value decides.
+  const middle = points.map(pt => pt.retention).sort((a, b) => a - b)[Math.floor(points.length / 2)];
+  const percentCells = rows.slice(1).some(row => /%/.test(row[r] ?? ''));
+  const retScale = !percentCells && (maxRet <= 1.5 || (middle <= 1.5 && !/%|percent/i.test(headers[r]))) ? 100 : 1;
   points = points.map(pt => ({ seconds: pt.position * scale, retention: pt.retention * retScale })).sort((a, b) => a.seconds - b.seconds);
   return { points, columns: { position: headers[p], retention: headers[r] }, position_scale: relative ? (maxPos <= 1.0001 ? 'ratio' : 'percent') : 'seconds' };
 }
@@ -159,7 +161,7 @@ export function run(argv) {
   };
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   try {
     const { exit, output } = run(process.argv.slice(2));

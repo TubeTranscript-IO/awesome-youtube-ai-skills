@@ -3,11 +3,10 @@
 // 0:00, there are at least 3 chapters, times go up, and every chapter lasts at least 10 seconds. Zero dependencies.
 // Usage: node check-chapters.mjs <chapters.txt | -> [--duration SECONDS | --transcript FILE.json|FILE.md]
 // Prints ONE JSON line: { ok, chapters, errors, warnings }. Exit 0 when YouTube would accept the list, 1 otherwise.
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 const MIN_CHAPTERS = 3;
 const MIN_SECONDS = 10;
 const LINE = /^\s*(?:[-*]\s*)?\(?((?:\d{1,2}:)?\d{1,2}:\d{2})\)?\s*(?:[-–—:|]\s*)?(.*\S)?\s*$/;
@@ -80,7 +79,7 @@ export function run(argv) {
   return { exit: verdict.ok ? 0 : 1, output: { ...verdict, version: VERSION, duration_seconds: duration, chapters } };
 }
 
-const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
 if (isMain) {
   try {
     const { exit, output } = run(process.argv.slice(2));
